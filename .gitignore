@@ -1,5 +1,4 @@
-# Whitelist: ignore everything in the thesis folder, then let through only the code.
-# No data and no results go in (Cboe licence), no thesis, no notes or logs.
+# Only source code, documentation and the published workbook belong here.
 /*
 !/.gitignore
 !/README.md
@@ -7,14 +6,48 @@
 !/requirements.txt
 !/Code/
 !/checks/
-!/Data/
 !/validation/
+!/Data/
+!/Backtests/
 
-# Data/: only the README that describes the layout
+# Only the import and validation code for the two historical sources.
 /Data/*
 !/Data/README.md
+!/Data/11_optionsdx/
+!/Data/12_cobweb/
+/Data/11_optionsdx/*
+/Data/12_cobweb/*
+!/Data/11_optionsdx/method/
+!/Data/12_cobweb/method/
+/Data/*/method/*
+!/Data/11_optionsdx/method/*.py
+!/Data/12_cobweb/method/*.py
 
-# checks/: no review tools, no data
+# Keep strategy outputs, private logs and the other studies local.
+/Backtests/*
+!/Backtests/shared/
+!/Backtests/Alprime_Strategy/
+!/Backtests/Later_exit/
+!/Backtests/Files_for_Alprime/
+/Backtests/shared/*
+!/Backtests/shared/alprime_report.py
+!/Backtests/shared/crash_curves.py
+/Backtests/Alprime_Strategy/*
+!/Backtests/Alprime_Strategy/work/
+/Backtests/Alprime_Strategy/work/*
+!/Backtests/Alprime_Strategy/work/spot/
+/Backtests/Alprime_Strategy/work/spot/*
+!/Backtests/Alprime_Strategy/work/spot/*.py
+/Backtests/Later_exit/*
+!/Backtests/Later_exit/work/
+/Backtests/Later_exit/work/*
+!/Backtests/Later_exit/work/8_historical_trial/
+/Backtests/Later_exit/work/8_historical_trial/*
+!/Backtests/Later_exit/work/8_historical_trial/prepare.py
+/Backtests/Files_for_Alprime/*
+!/Backtests/Files_for_Alprime/Alprime_Strategy.xlsx
+
+# Keep local review materials and test packets out.
 /checks/review_2026-10/
 /checks/data/
 

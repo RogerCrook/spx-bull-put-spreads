@@ -1,4 +1,11 @@
-# Validation of the code: summary (step 6, 2026-11-20)
+# Scope of the November 2026 validation
+
+The pricing formulas and synthetic markets below also apply to the shared
+cleaning and pricing code used in the current thesis. The tests of positions,
+the earlier volatility fit and the mutation tests concern the former strategy.
+See the [current checks](../checks/README.md) for the spot version.
+
+## Historical summary (step 6, 2026-11-20)
 
 The question: does the code do what the thesis says, without reading the code line
 by line? Seven methods were chosen on 2026-11-14. Each test was

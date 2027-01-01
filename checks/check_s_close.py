@@ -104,7 +104,10 @@ print("last snapshot |S/close-1| %%: median %.3f, 90%% %.3f, >0.5%%: %d, >1%%: %
 # the days off by more than 1%, counted by year ("2020-03-16" -> "2020")
 print("days > 1% by year:", days.loc[gap > 1, "date"].str[:4].value_counts().sort_index().to_dict())
 
-print("2020-03-16:", days.loc[days["date"] == "2020-03-16", ["S_last", "Close", "err_last"]].to_dict("records"))
+# Check the rounded example without printing a record.
+example = days[days["date"] == "2020-03-16"]
+print("Rounded index example agrees:", len(example) == 1 and round(example["S_last"].iloc[0]) == 2583
+      and round(example["Close"].iloc[0]) == 2386)
 
 gap_close = days["err_close_snap"].abs()
 # .notna().sum(): the number of days that have a stock-close snapshot
